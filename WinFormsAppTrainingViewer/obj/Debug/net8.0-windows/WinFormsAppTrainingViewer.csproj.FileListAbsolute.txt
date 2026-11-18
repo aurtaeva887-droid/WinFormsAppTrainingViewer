@@ -120,3 +120,5 @@ C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\bin\D
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\bin\Debug\net8.0-windows\runtimes\win-x86\native\e_sqlite3.dll
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\WinFormsAppTrainingViewer.csproj.AssemblyReference.cache
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\WinForms.F8B61DC6.Up2Date
+C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\WinFormsAppTrainingViewer.sourcelink.json
+C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\bin\Debug\net8.0-windows\program.cs

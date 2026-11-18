@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using WinFormsAppTrainingViewer.Data;
 using WinFormsAppTrainingViewer.Services;
 using System;
@@ -11,24 +12,27 @@ namespace WinFormsAppTrainingViewer
         [STAThread]
         static void Main()
         {
-
             ApplicationConfiguration.Initialize();
 
-            // Создаем коллекцию сервисов
             var services = new ServiceCollection();
 
-            // Регистрируем контекст базы данных и сервис
-            services.AddDbContext<WorkoutContext>();
-            services.AddTransient<WorkoutService>();
+            services.AddDbContext<WorkoutContext>(options =>
+                options.UseSqlite("Data Source=workouts.db"));
 
-            // Регистрируем вашу главную форму (MainForm)
+            services.AddTransient<WorkoutService>();
             services.AddTransient<MainForm>();
 
             using var serviceProvider = services.BuildServiceProvider();
 
-            // Запускаем форму через DI
-            var form = serviceProvider.GetRequiredService<MainForm>();
+            // --- ДОБАВЛЯЕМ ЭТИ 5 СТРОК ---
+            using (var scope = serviceProvider.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<WorkoutContext>();
+                db.Database.EnsureCreated(); // Принудительно создает таблицы, если их нет!
+            }
+            // ------------------------------
 
+            var form = serviceProvider.GetRequiredService<MainForm>();
             Application.Run(form);
         }
     }
