@@ -1,35 +1,40 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Windows.Forms;
-using WinFormsAppTrainingViewer.Data;
-using WinFormsAppTrainingViewer.Services;
 using WinFormsAppTrainingViewer.Models;
+using WinFormsAppTrainingViewer.Services;
 
 namespace WinFormsAppTrainingViewer
 {
     public partial class MainForm : Form
     {
-        private readonly WorkoutService _workoutService;
+        private readonly Service<Workout> _workoutService;
+        private readonly Service<WorkoutInterval> _intervalService;
 
-        public MainForm(WorkoutService workoutService)
+        public MainForm(Service<Workout> workoutService, Service<WorkoutInterval> intervalService)
         {
             InitializeComponent();
             _workoutService = workoutService;
+            _intervalService = intervalService;
+
+            // Настройка таблиц
+            SetupGridColumns();
 
             // Подписка на события
             btnLoadJson.Click += BtnLoadJson_Click;
             dgvWorkouts.SelectionChanged += DgvWorkouts_SelectionChanged;
 
-            // Настройка таблиц и загрузка данных
-            SetupGridColumns();
+            // Загрузка данных при старте
             LoadDataToGrid();
         }
 
+        // Настройка внешнего вида таблиц
         private void SetupGridColumns()
         {
-            // Настройка верхней левой таблицы (База данных)
+            // Настройка верхней левой таблицы (Список тренировок)
             dgvWorkouts.AutoGenerateColumns = false;
             dgvWorkouts.Columns.Clear();
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Id", HeaderText = "Id", Width = 40 });
@@ -37,16 +42,16 @@ namespace WinFormsAppTrainingViewer
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Time", HeaderText = "Time", Width = 120 });
             dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Distance", HeaderText = "Distance", Width = 80 });
 
-            // Настройка нижней таблицы (Данные из JSON)
+            // Настройка нижней таблицы (Детали тренировки / Интервалы)
             dgvSpeedDetails.AutoGenerateColumns = true;
         }
 
+        // Метод для загрузки списка тренировок из БД
         private void LoadDataToGrid()
         {
             try
             {
-                var workouts = _workoutService.GetAll();
-                dgvWorkouts.DataSource = workouts;
+                dgvWorkouts.DataSource = _workoutService.GetAll();
             }
             catch (Exception ex)
             {
@@ -54,6 +59,7 @@ namespace WinFormsAppTrainingViewer
             }
         }
 
+        // Обработчик кнопки "Загрузить JSON в базу"
         private void BtnLoadJson_Click(object? sender, EventArgs e)
         {
             using var openFileDialog = new OpenFileDialog();
@@ -79,20 +85,76 @@ namespace WinFormsAppTrainingViewer
                 double avgSpeed = samplesWithSpeed != null && samplesWithSpeed.Any() ? samplesWithSpeed.Average(s => s.Speed.Value) : 0;
                 double maxSpeed = samplesWithSpeed != null && samplesWithSpeed.Any() ? samplesWithSpeed.Max(s => s.Speed.Value) : 0;
 
+                // 1. СОХРАНЯЕМ ТРЕНИРОВКУ В БД
                 var workout = new Workout
                 {
                     FileName = Path.GetFileName(fileName),
-                    Distance = header.Distance / 1000.0,
+                    Distance = header.Distance / 1000.0, // Переводим в км
                     Time = header.DateTime?.DateTime ?? DateTime.Now,
                     AverageSpeed = avgSpeed,
                     MaxSpeed = maxSpeed,
-                    ActivityType = header.ActivityType,
                     RawJson = content
                 };
+                _workoutService.Add(workout); // База присвоит workout.Id
 
-                _workoutService.Add(workout);
+                // 2. СОХРАНЯЕМ ИНТЕРВАЛЫ В БД (ПР №3)
+                if (data.DeviceLog.Samples != null && data.DeviceLog.Samples.Any())
+                {
+                    // Берем только те точки, где есть дистанция больше нуля и есть время
+                    var validSamples = data.DeviceLog.Samples
+                        .Where(s => s.Distance.HasValue && s.Distance > 0 && !string.IsNullOrEmpty(s.TimeISO8601))
+                        .ToList();
+
+                    var intervals = new List<WorkoutInterval>();
+
+                    // Идем со второй точки, чтобы вычислить разницу с предыдущей
+                    for (int i = 1; i < validSamples.Count; i++)
+                    {
+                        var prev = validSamples[i - 1];
+                        var curr = validSamples[i];
+
+                        // Вычисляем пройденную дистанцию за этот шаг (в метрах)
+                        double stepDistance = (curr.Distance ?? 0) - (prev.Distance ?? 0);
+
+                        // Если дистанция не изменилась, пропускаем точку (чтобы не было нулевых интервалов)
+                        if (stepDistance <= 0) continue;
+
+                        // Вычисляем время в секундах
+                        double durationSec = 0;
+
+                        if (curr.Speed > 0)
+                        {
+                            // Время = Расстояние / Скорость
+                            durationSec = stepDistance / curr.Speed.Value;
+                        }
+                        else if (DateTimeOffset.TryParse(prev.TimeISO8601, out var prevTime) &&
+                                 DateTimeOffset.TryParse(curr.TimeISO8601, out var currTime))
+                        {
+                            // Если скорости нет, берем разницу времени между точками
+                            durationSec = (currTime - prevTime).TotalSeconds;
+                        }
+
+                        // Добавляем в список
+                        intervals.Add(new WorkoutInterval
+                        {
+                            WorkoutId = workout.Id,
+                            Distance = Math.Round(stepDistance, 1),
+                            Duration = Math.Round(durationSec, 1),
+                            DateTime = DateTimeOffset.TryParse(curr.TimeISO8601, out var dt)
+                                       ? dt.ToString("dd.MM.yyyy HH:mm:ss")
+                                       : curr.TimeISO8601
+                        });
+                    }
+
+                    // Сохраняем все вычисленные интервалы
+                    foreach (var interval in intervals)
+                    {
+                        _intervalService.Add(interval);
+                    }
+                }
+
                 LoadDataToGrid();
-                MessageBox.Show("Тренировка успешно добавлена в базу!");
+                MessageBox.Show("Тренировка и интервалы успешно добавлены в базу!");
             }
             catch (Exception ex)
             {
@@ -100,47 +162,43 @@ namespace WinFormsAppTrainingViewer
             }
         }
 
+        // Обработчик выбора тренировки в таблице
         private void DgvWorkouts_SelectionChanged(object? sender, EventArgs e)
         {
             if (dgvWorkouts.CurrentRow?.DataBoundItem is not Workout selectedWorkout) return;
 
             // Вывод в правую верхнюю панель (Общая информация)
             lblDetails.Text = $"Имя файла: {selectedWorkout.FileName}\n" +
-                              $"Дистанция: {selectedWorkout.Distance:F0}\n" +
-                              $"Время тренировки: {selectedWorkout.Time:dd.MM.yyyy HH:mm:ss}";
+                              $"Дистанция: {selectedWorkout.Distance:F2} км\n" +
+                              $"Ср. скорость: {selectedWorkout.AverageSpeed:F2} м/с\n" +
+                              $"Макс. скорость: {selectedWorkout.MaxSpeed:F2} м/с\n" +
+                              $"Время: {selectedWorkout.Time:dd.MM.yyyy HH:mm:ss}";
 
-            if (string.IsNullOrWhiteSpace(selectedWorkout.RawJson))
+            // (ПР №3)
+            // Находим все интервалы, принадлежащие выбранной тренировке
+            var filteredIntervals = _intervalService.Get(x => x.WorkoutId == selectedWorkout.Id);
+
+            if (filteredIntervals.Any())
             {
-                dgvSpeedDetails.DataSource = null;
-                return;
-            }
-
-            try
-            {
-                // Загружаем данные в нижнюю таблицу
-                var data = JsonSerializer.Deserialize<TrainingDocument>(selectedWorkout.RawJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                var samples = data?.DeviceLog?.Samples?.Where(s => s.Speed.HasValue && !string.IsNullOrEmpty(s.TimeISO8601));
-
-                if (samples != null)
+                // Формируем данные для таблицы
+                var displayData = filteredIntervals.Select(i => new
                 {
-                    // Формируем таблицу (Дата и время, Дистанция, Продолжительность)
-                    var detailsList = samples.Select(s => new {
-                        Дата_и_время = s.TimeISO8601,
-                        Дистанция = s.Distance?.ToString("0") ?? "0",
-                        Продолжительность = (s.Speed.Value * 3.6).ToString("0.0")
-                    }).ToList();
+                    Дата_и_время = i.DateTime,
+                    Дистанция_м = i.Distance.ToString("0"),
+                    Длительность_сек = i.Duration.ToString("0.0")
+                }).ToList();
 
-                    dgvSpeedDetails.DataSource = detailsList;
+                dgvSpeedDetails.DataSource = displayData;
 
-                    if (dgvSpeedDetails.Columns.Count >= 3)
-                    {
-                        dgvSpeedDetails.Columns[0].HeaderText = "Дата и время";
-                        dgvSpeedDetails.Columns[1].HeaderText = "Дистанция";
-                        dgvSpeedDetails.Columns[2].HeaderText = "Скорость (км/ч)";
-                    }
+                // Переименовываем заголовки
+                if (dgvSpeedDetails.Columns.Count >= 3)
+                {
+                    dgvSpeedDetails.Columns[0].HeaderText = "Дата и время";
+                    dgvSpeedDetails.Columns[1].HeaderText = "Дистанция (м)";
+                    dgvSpeedDetails.Columns[2].HeaderText = "Длительность (сек)";
                 }
             }
-            catch
+            else
             {
                 dgvSpeedDetails.DataSource = null;
             }

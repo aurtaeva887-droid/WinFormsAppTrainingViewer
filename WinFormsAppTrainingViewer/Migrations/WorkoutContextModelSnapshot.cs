@@ -17,13 +17,10 @@ namespace WinFormsAppTrainingViewer.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.13");
 
-            modelBuilder.Entity("WinFormsAppTrainingViewer.Data.Workout", b =>
+            modelBuilder.Entity("WinFormsAppTrainingViewer.Models.Workout", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("ActivityType")
                         .HasColumnType("INTEGER");
 
                     b.Property<double>("AverageSpeed")
@@ -49,6 +46,30 @@ namespace WinFormsAppTrainingViewer.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Workouts");
+                });
+
+            modelBuilder.Entity("WinFormsAppTrainingViewer.Models.WorkoutInterval", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("DateTime")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("Distance")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("Duration")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("WorkoutId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WorkoutIntervals");
                 });
 #pragma warning restore 612, 618
         }
