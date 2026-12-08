@@ -13,180 +13,197 @@
             base.Dispose(disposing);
         }
 
+        #region Windows Form Designer generated code
+
         private void InitializeComponent()
         {
-            panelTop = new Panel();
-            btnLoadJson = new Button();
-            splitContainerMain = new SplitContainer();
-            splitContainerTop = new SplitContainer();
-            dgvWorkouts = new DataGridView();
-            grpInfo = new GroupBox();
-            lblDetails = new Label();
-            grpData = new GroupBox();
-            dgvSpeedDetails = new DataGridView();
-            panelTop.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainerMain).BeginInit();
-            splitContainerMain.Panel1.SuspendLayout();
-            splitContainerMain.Panel2.SuspendLayout();
-            splitContainerMain.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainerTop).BeginInit();
-            splitContainerTop.Panel1.SuspendLayout();
-            splitContainerTop.Panel2.SuspendLayout();
-            splitContainerTop.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvWorkouts).BeginInit();
-            grpInfo.SuspendLayout();
-            grpData.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvSpeedDetails).BeginInit();
-            SuspendLayout();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.btnLoadJson = new System.Windows.Forms.Button();
+            this.splitContainerMain = new System.Windows.Forms.SplitContainer();
+            this.splitContainerTop = new System.Windows.Forms.SplitContainer();
+            this.dgvWorkouts = new System.Windows.Forms.DataGridView();
+            this.grpInfo = new System.Windows.Forms.GroupBox();
+            this.lblDetails = new System.Windows.Forms.Label();
+            this.grpData = new System.Windows.Forms.GroupBox();
+            this.dgvSpeedDetails = new System.Windows.Forms.DataGridView();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+
+            this.panelTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerMain)).BeginInit();
+            this.splitContainerMain.Panel1.SuspendLayout();
+            this.splitContainerMain.Panel2.SuspendLayout();
+            this.splitContainerMain.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerTop)).BeginInit();
+            this.splitContainerTop.Panel1.SuspendLayout();
+            this.splitContainerTop.Panel2.SuspendLayout();
+            this.splitContainerTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvWorkouts)).BeginInit();
+            this.grpInfo.SuspendLayout();
+            this.grpData.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSpeedDetails)).BeginInit();
+            this.SuspendLayout();
+
             // 
             // panelTop
             // 
-            panelTop.Controls.Add(btnLoadJson);
-            panelTop.Dock = DockStyle.Top;
-            panelTop.Location = new Point(0, 0);
-            panelTop.Name = "panelTop";
-            panelTop.Size = new Size(950, 40);
-            panelTop.TabIndex = 0;
+            this.panelTop.Controls.Add(this.btnLoadJson);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(950, 40);
+            this.panelTop.TabIndex = 0;
+
             // 
             // btnLoadJson
             // 
-            btnLoadJson.Dock = DockStyle.Left;
-            btnLoadJson.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnLoadJson.Location = new Point(0, 0);
-            btnLoadJson.Name = "btnLoadJson";
-            btnLoadJson.Size = new Size(200, 40);
-            btnLoadJson.TabIndex = 0;
-            btnLoadJson.Text = "Загрузить JSON в базу";
-            btnLoadJson.UseVisualStyleBackColor = true;
+            this.btnLoadJson.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btnLoadJson.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnLoadJson.Location = new System.Drawing.Point(0, 0);
+            this.btnLoadJson.Name = "btnLoadJson";
+            this.btnLoadJson.Size = new System.Drawing.Size(200, 40);
+            this.btnLoadJson.TabIndex = 0;
+            this.btnLoadJson.Text = "Загрузить JSON в базу";
+            this.btnLoadJson.UseVisualStyleBackColor = true;
+
             // 
             // splitContainerMain
             // 
-            splitContainerMain.Dock = DockStyle.Fill;
-            splitContainerMain.Location = new Point(0, 40);
-            splitContainerMain.Name = "splitContainerMain";
-            splitContainerMain.Orientation = Orientation.Horizontal;
-            // 
+            this.splitContainerMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainerMain.Location = new System.Drawing.Point(0, 40);
+            this.splitContainerMain.Name = "splitContainerMain";
+            this.splitContainerMain.Orientation = System.Windows.Forms.Orientation.Horizontal;
+
             // splitContainerMain.Panel1
-            // 
-            splitContainerMain.Panel1.Controls.Add(splitContainerTop);
-            // 
+            this.splitContainerMain.Panel1.Controls.Add(this.splitContainerTop);
+
             // splitContainerMain.Panel2
-            // 
-            splitContainerMain.Panel2.Controls.Add(grpData);
-            splitContainerMain.Size = new Size(950, 610);
-            splitContainerMain.SplitterDistance = 300;
-            splitContainerMain.TabIndex = 1;
+            this.splitContainerMain.Panel2.Controls.Add(this.grpData);
+            this.splitContainerMain.Size = new System.Drawing.Size(950, 610);
+            this.splitContainerMain.SplitterDistance = 300;
+            this.splitContainerMain.TabIndex = 1;
+
             // 
             // splitContainerTop
             // 
-            splitContainerTop.Dock = DockStyle.Fill;
-            splitContainerTop.Location = new Point(0, 0);
-            splitContainerTop.Name = "splitContainerTop";
-            // 
+            this.splitContainerTop.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainerTop.Location = new System.Drawing.Point(0, 0);
+            this.splitContainerTop.Name = "splitContainerTop";
+
             // splitContainerTop.Panel1
-            // 
-            splitContainerTop.Panel1.Controls.Add(dgvWorkouts);
-            // 
+            this.splitContainerTop.Panel1.Controls.Add(this.dgvWorkouts);
+
             // splitContainerTop.Panel2
-            // 
-            splitContainerTop.Panel2.Controls.Add(grpInfo);
-            splitContainerTop.Size = new Size(950, 300);
-            splitContainerTop.SplitterDistance = 550;
-            splitContainerTop.TabIndex = 0;
+            this.splitContainerTop.Panel2.Controls.Add(this.grpInfo);
+            this.splitContainerTop.Size = new System.Drawing.Size(950, 300);
+            this.splitContainerTop.SplitterDistance = 550;
+            this.splitContainerTop.TabIndex = 0;
+
             // 
             // dgvWorkouts
             // 
-            dgvWorkouts.AllowUserToAddRows = false;
-            dgvWorkouts.AllowUserToDeleteRows = false;
-            dgvWorkouts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvWorkouts.BackgroundColor = Color.White;
-            dgvWorkouts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvWorkouts.Dock = DockStyle.Fill;
-            dgvWorkouts.Location = new Point(0, 0);
-            dgvWorkouts.MultiSelect = false;
-            dgvWorkouts.Name = "dgvWorkouts";
-            dgvWorkouts.ReadOnly = true;
-            dgvWorkouts.RowHeadersVisible = false;
-            dgvWorkouts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvWorkouts.Size = new Size(550, 300);
-            dgvWorkouts.TabIndex = 0;
+            this.dgvWorkouts.AllowUserToAddRows = false;
+            this.dgvWorkouts.AllowUserToDeleteRows = false;
+            this.dgvWorkouts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvWorkouts.BackgroundColor = System.Drawing.Color.White;
+            this.dgvWorkouts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvWorkouts.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvWorkouts.Location = new System.Drawing.Point(0, 0);
+            this.dgvWorkouts.MultiSelect = false;
+            this.dgvWorkouts.Name = "dgvWorkouts";
+            this.dgvWorkouts.ReadOnly = true;
+            this.dgvWorkouts.RowHeadersVisible = false;
+            this.dgvWorkouts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvWorkouts.Size = new System.Drawing.Size(550, 300);
+            this.dgvWorkouts.TabIndex = 0;
+
             // 
             // grpInfo
             // 
-            grpInfo.Controls.Add(lblDetails);
-            grpInfo.Dock = DockStyle.Fill;
-            grpInfo.Location = new Point(0, 0);
-            grpInfo.Name = "grpInfo";
-            grpInfo.Padding = new Padding(10);
-            grpInfo.Size = new Size(396, 300);
-            grpInfo.TabIndex = 1;
-            grpInfo.TabStop = false;
-            grpInfo.Text = "Общая информация";
+            this.grpInfo.Controls.Add(this.lblDetails);
+            this.grpInfo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpInfo.Location = new System.Drawing.Point(0, 0);
+            this.grpInfo.Name = "grpInfo";
+            this.grpInfo.Padding = new System.Windows.Forms.Padding(10);
+            this.grpInfo.Size = new System.Drawing.Size(396, 300);
+            this.grpInfo.TabIndex = 1;
+            this.grpInfo.TabStop = false;
+            this.grpInfo.Text = "Общая информация";
+
             // 
             // lblDetails
             // 
-            lblDetails.Dock = DockStyle.Fill;
-            lblDetails.Font = new Font("Segoe UI", 10F);
-            lblDetails.Location = new Point(10, 26);
-            lblDetails.Name = "lblDetails";
-            lblDetails.Size = new Size(376, 264);
-            lblDetails.TabIndex = 0;
-            lblDetails.Text = "Выберите тренировку слева...";
+            this.lblDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblDetails.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblDetails.Location = new System.Drawing.Point(10, 26);
+            this.lblDetails.Name = "lblDetails";
+            this.lblDetails.Size = new System.Drawing.Size(376, 264);
+            this.lblDetails.TabIndex = 0;
+            this.lblDetails.Text = "Выберите тренировку слева...";
+
             // 
             // grpData
             // 
-            grpData.Controls.Add(dgvSpeedDetails);
-            grpData.Dock = DockStyle.Fill;
-            grpData.Location = new Point(0, 0);
-            grpData.Name = "grpData";
-            grpData.Size = new Size(950, 306);
-            grpData.TabIndex = 1;
-            grpData.TabStop = false;
-            grpData.Text = "Данные о тренировке";
+            this.grpData.Controls.Add(this.dgvSpeedDetails);
+            this.grpData.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpData.Location = new System.Drawing.Point(0, 0);
+            this.grpData.Name = "grpData";
+            this.grpData.Size = new System.Drawing.Size(950, 306);
+            this.grpData.TabIndex = 1;
+            this.grpData.TabStop = false;
+            this.grpData.Text = "Данные о тренировке";
+
             // 
             // dgvSpeedDetails
             // 
-            dgvSpeedDetails.AllowUserToAddRows = false;
-            dgvSpeedDetails.AllowUserToDeleteRows = false;
-            dgvSpeedDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvSpeedDetails.BackgroundColor = Color.White;
-            dgvSpeedDetails.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSpeedDetails.Dock = DockStyle.Fill;
-            dgvSpeedDetails.Location = new Point(3, 19);
-            dgvSpeedDetails.MultiSelect = false;
-            dgvSpeedDetails.Name = "dgvSpeedDetails";
-            dgvSpeedDetails.ReadOnly = true;
-            dgvSpeedDetails.RowHeadersVisible = false;
-            dgvSpeedDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSpeedDetails.Size = new Size(944, 284);
-            dgvSpeedDetails.TabIndex = 0;
+            this.dgvSpeedDetails.AllowUserToAddRows = false;
+            this.dgvSpeedDetails.AllowUserToDeleteRows = false;
+            this.dgvSpeedDetails.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvSpeedDetails.BackgroundColor = System.Drawing.Color.White;
+            this.dgvSpeedDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSpeedDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvSpeedDetails.Location = new System.Drawing.Point(3, 19);
+            this.dgvSpeedDetails.MultiSelect = false;
+            this.dgvSpeedDetails.Name = "dgvSpeedDetails";
+            this.dgvSpeedDetails.ReadOnly = true;
+            this.dgvSpeedDetails.RowHeadersVisible = false;
+            this.dgvSpeedDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSpeedDetails.Size = new System.Drawing.Size(944, 284);
+            this.dgvSpeedDetails.TabIndex = 0;
+
+            // 
+            // openFileDialog1
+            // 
+            this.openFileDialog1.FileName = "openFileDialog1";
+
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(950, 650);
-            Controls.Add(splitContainerMain);
-            Controls.Add(panelTop);
-            Name = "MainForm";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "База данных тренировок";
-            //Load += MainForm_Load;
-            panelTop.ResumeLayout(false);
-            splitContainerMain.Panel1.ResumeLayout(false);
-            splitContainerMain.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)splitContainerMain).EndInit();
-            splitContainerMain.ResumeLayout(false);
-            splitContainerTop.Panel1.ResumeLayout(false);
-            splitContainerTop.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)splitContainerTop).EndInit();
-            splitContainerTop.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvWorkouts).EndInit();
-            grpInfo.ResumeLayout(false);
-            grpData.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvSpeedDetails).EndInit();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(950, 650);
+            this.Controls.Add(this.splitContainerMain);
+            this.Controls.Add(this.panelTop);
+            this.Name = "MainForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "База данных тренировок";
+
+            this.panelTop.ResumeLayout(false);
+            this.splitContainerMain.Panel1.ResumeLayout(false);
+            this.splitContainerMain.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerMain)).EndInit();
+            this.splitContainerMain.ResumeLayout(false);
+            this.splitContainerTop.Panel1.ResumeLayout(false);
+            this.splitContainerTop.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerTop)).EndInit();
+            this.splitContainerTop.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvWorkouts)).EndInit();
+            this.grpInfo.ResumeLayout(false);
+            this.grpData.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSpeedDetails)).EndInit();
+            this.ResumeLayout(false);
         }
+
+        #endregion
 
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Button btnLoadJson;
@@ -197,5 +214,6 @@
         private System.Windows.Forms.Label lblDetails;
         private System.Windows.Forms.GroupBox grpData;
         private System.Windows.Forms.DataGridView dgvSpeedDetails;
+        private System.Windows.Forms.OpenFileDialog openFileDialog1;
     }
 }

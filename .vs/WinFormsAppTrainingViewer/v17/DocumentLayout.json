@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\services\\trainingloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\services\\trainingloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -19,24 +23,32 @@
       "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\models\\trainingmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\models\\attributes\\columnwidthattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\models\\attributes\\columnwidthattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\models\\attributes\\columnvisibleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\models\\attributes\\columnvisibleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\models\\attributes\\columntitleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\models\\attributes\\columntitleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\data\\workoutcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\data\\workoutcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|solutionrelative:winformsapptrainingviewer\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DB9730EF-A376-4990-BDFB-077BCA065533}|WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer.csproj|c:\\users\\aurta\\desktop\\winformsapptrainingviewer\\winformsapptrainingviewer\\migrations\\workoutcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -74,17 +86,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
               "Title": "MainForm.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\MainForm.cs",
               "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs",
               "RelativeToolTip": "WinFormsAppTrainingViewer\\MainForm.cs",
-              "ViewState": "AgIAAKYAAAAAAAAAAAAcwLAAAAAPAAAAAAAAAA==",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAcwNQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-11T05:31:02.348Z",
               "IsPinned": true,
@@ -92,7 +104,59 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
+              "Title": "ColumnTitleAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnTitleAttribute.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnTitleAttribute.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnTitleAttribute.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnTitleAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:51:22.287Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ColumnVisibleAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnVisibleAttribute.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnVisibleAttribute.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnVisibleAttribute.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnVisibleAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:52:10.762Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ColumnWidthAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnWidthAttribute.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnWidthAttribute.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnWidthAttribute.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\Models\\Attributes\\ColumnWidthAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:51:49.274Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TrainingModels.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAA8wAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T18:31:59.546Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Service.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Services\\Service.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Services\\Service.cs",
@@ -105,82 +169,69 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TrainingModels.cs",
-              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
-              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
-              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
-              "RelativeToolTip": "WinFormsAppTrainingViewer\\Models\\TrainingModels.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAYwC8AAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T18:31:59.546Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "MainForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs",
-              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\MainForm.cs",
-              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs [Design]",
-              "RelativeToolTip": "WinFormsAppTrainingViewer\\MainForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T05:30:49.391Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "MainForm.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.Designer.cs",
-              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\MainForm.Designer.cs",
-              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.Designer.cs",
-              "RelativeToolTip": "WinFormsAppTrainingViewer\\MainForm.Designer.cs",
-              "ViewState": "AgIAAJUAAAAAAAAAAAAuwMgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T05:31:16.761Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "WorkoutContext.cs",
-              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
-              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
-              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
-              "RelativeToolTip": "WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwCAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:59:20.112Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "SpeedAnalyzer.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Services\\SpeedAnalyzer.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Services\\SpeedAnalyzer.cs",
               "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Services\\SpeedAnalyzer.cs",
               "RelativeToolTip": "WinFormsAppTrainingViewer\\Services\\SpeedAnalyzer.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAAAmwD8AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAswCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-24T18:38:32.933Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "TrainingLoader.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Services\\TrainingLoader.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Services\\TrainingLoader.cs",
               "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Services\\TrainingLoader.cs",
               "RelativeToolTip": "WinFormsAppTrainingViewer\\Services\\TrainingLoader.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAswC4AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-24T18:38:41.106Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 8,
+              "Title": "WorkoutContext.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\Data\\WorkoutContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T12:59:20.112Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\MainForm.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\MainForm.cs [\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T05:30:49.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.Designer.cs",
+              "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\MainForm.Designer.cs",
+              "ToolTip": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\MainForm.Designer.cs",
+              "RelativeToolTip": "WinFormsAppTrainingViewer\\MainForm.Designer.cs",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAuwNoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T05:31:16.761Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "20261125055314_FixWorkoutModel.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261125055314_FixWorkoutModel.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261125055314_FixWorkoutModel.cs",
@@ -192,7 +243,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "20261125053047_AddWorkoutIntervalsTable.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261125053047_AddWorkoutIntervalsTable.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261125053047_AddWorkoutIntervalsTable.cs",
@@ -204,7 +255,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
               "Title": "program.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\program.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\program.cs",
@@ -216,7 +267,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "20261124184208_AddWorkoutIntervals.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261124184208_AddWorkoutIntervals.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261124184208_AddWorkoutIntervals.cs",
@@ -228,7 +279,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "WorkoutContextModelSnapshot.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\WorkoutContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\WorkoutContextModelSnapshot.cs",
@@ -240,7 +291,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "20261118131709_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261118131709_InitialCreate.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261118131709_InitialCreate.cs",
@@ -252,7 +303,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "20261118145609_Init.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261118145609_Init.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261118145609_Init.cs",
@@ -264,7 +315,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "20261118130854_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\aurta\\Desktop\\WinFormsAppTrainingViewer\\WinFormsAppTrainingViewer\\Migrations\\20261118130854_InitialCreate.cs",
               "RelativeDocumentMoniker": "WinFormsAppTrainingViewer\\Migrations\\20261118130854_InitialCreate.cs",

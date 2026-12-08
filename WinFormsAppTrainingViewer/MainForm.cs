@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.Json;
 using System.Windows.Forms;
 using WinFormsAppTrainingViewer.Models;
+using WinFormsAppTrainingViewer.Models.Attributes;
 using WinFormsAppTrainingViewer.Services;
 
 namespace WinFormsAppTrainingViewer
@@ -20,33 +22,64 @@ namespace WinFormsAppTrainingViewer
             _workoutService = workoutService;
             _intervalService = intervalService;
 
-            // Настройка таблиц
-            SetupGridColumns();
+            // 1. НАСТРОЙКА ТАБЛИЦ ЧЕРЕЗ РЕФЛЕКСИЮ (ПР №4)
+            ConfigureGrid<Workout>(dgvWorkouts);
+            ConfigureGrid<WorkoutInterval>(dgvSpeedDetails);
 
-            // Подписка на события
+            // 2. Подписка на события
             btnLoadJson.Click += BtnLoadJson_Click;
             dgvWorkouts.SelectionChanged += DgvWorkouts_SelectionChanged;
 
-            // Загрузка данных при старте
+            // 3. Загрузка данных при старте
             LoadDataToGrid();
         }
 
-        // Настройка внешнего вида таблиц
-        private void SetupGridColumns()
+        // МЕТОД РЕФЛЕКСИИ ДЛЯ НАСТРОЙКИ ТАБЛИЦ (ПР №4) 
+        private void ConfigureGrid<T>(DataGridView grid)
         {
-            // Настройка верхней левой таблицы (Список тренировок)
-            dgvWorkouts.AutoGenerateColumns = false;
-            dgvWorkouts.Columns.Clear();
-            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Id", HeaderText = "Id", Width = 40 });
-            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "FileName", HeaderText = "FileName", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
-            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Time", HeaderText = "Time", Width = 120 });
-            dgvWorkouts.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Distance", HeaderText = "Distance", Width = 80 });
+            grid.AutoGenerateColumns = false;
+            grid.Columns.Clear();
 
-            // Настройка нижней таблицы (Детали тренировки / Интервалы)
-            dgvSpeedDetails.AutoGenerateColumns = true;
+            // ОТКЛЮЧАЕМ АВТО-РАСТЯГИВАНИЕ, чтобы работали значения из ColumnWidth!
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
+            Type type = typeof(T);
+            PropertyInfo[] properties = type.GetProperties();
+
+            foreach (PropertyInfo property in properties)
+            {
+                // Читаем атрибуты свойства через рефлексию
+                var title = property.GetCustomAttribute<ColumnTitleAttribute>();
+                var width = property.GetCustomAttribute<ColumnWidthAttribute>();
+                var visible = property.GetCustomAttribute<ColumnVisibleAttribute>();
+
+                // Если у свойства нет заголовка и нет указания видимости — скрываем его по умолчанию
+                if (title == null && visible == null) continue;
+
+                DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();
+
+                // Привязка к свойству модели
+                column.DataPropertyName = property.Name;
+
+                // Заголовок
+                column.HeaderText = title?.Value ?? property.Name;
+
+                // Ширина (если задана)
+                if (width != null)
+                {
+                    column.Width = width.Value;
+                    // Явно отключаем авто-режим для этой колонки
+                    column.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                }
+
+                // Видимость
+                column.Visible = visible?.Value ?? true;
+
+                grid.Columns.Add(column);
+            }
         }
 
-        // Метод для загрузки списка тренировок из БД
+        //ЗАГРУЗКА СПИСКА ТРЕНИРОВОК ИЗ БД
         private void LoadDataToGrid()
         {
             try
@@ -59,7 +92,7 @@ namespace WinFormsAppTrainingViewer
             }
         }
 
-        // Обработчик кнопки "Загрузить JSON в базу"
+        // ЗАГРУЗКА JSON И СОХРАНЕНИЕ В БД 
         private void BtnLoadJson_Click(object? sender, EventArgs e)
         {
             using var openFileDialog = new OpenFileDialog();
@@ -89,7 +122,7 @@ namespace WinFormsAppTrainingViewer
                 var workout = new Workout
                 {
                     FileName = Path.GetFileName(fileName),
-                    Distance = header.Distance / 1000.0, // Переводим в км
+                    Distance = header.Distance / 1000.0, // В км
                     Time = header.DateTime?.DateTime ?? DateTime.Now,
                     AverageSpeed = avgSpeed,
                     MaxSpeed = maxSpeed,
@@ -97,44 +130,35 @@ namespace WinFormsAppTrainingViewer
                 };
                 _workoutService.Add(workout); // База присвоит workout.Id
 
-                // 2. СОХРАНЯЕМ ИНТЕРВАЛЫ В БД (ПР №3)
+                // 2. СОХРАНЯЕМ ИНТЕРВАЛЫ (с расчетом длительности и без нулей)
                 if (data.DeviceLog.Samples != null && data.DeviceLog.Samples.Any())
                 {
-                    // Берем только те точки, где есть дистанция больше нуля и есть время
+                    // Берем только те точки, где есть реальная дистанция (больше нуля)
                     var validSamples = data.DeviceLog.Samples
                         .Where(s => s.Distance.HasValue && s.Distance > 0 && !string.IsNullOrEmpty(s.TimeISO8601))
                         .ToList();
 
                     var intervals = new List<WorkoutInterval>();
 
-                    // Идем со второй точки, чтобы вычислить разницу с предыдущей
                     for (int i = 1; i < validSamples.Count; i++)
                     {
                         var prev = validSamples[i - 1];
                         var curr = validSamples[i];
 
-                        // Вычисляем пройденную дистанцию за этот шаг (в метрах)
                         double stepDistance = (curr.Distance ?? 0) - (prev.Distance ?? 0);
 
-                        // Если дистанция не изменилась, пропускаем точку (чтобы не было нулевых интервалов)
+                        // Если дистанция не изменилась, пропускаем (это уберет нули)
                         if (stepDistance <= 0) continue;
 
-                        // Вычисляем время в секундах
                         double durationSec = 0;
 
+                        // Вычисляем время
                         if (curr.Speed > 0)
-                        {
-                            // Время = Расстояние / Скорость
                             durationSec = stepDistance / curr.Speed.Value;
-                        }
                         else if (DateTimeOffset.TryParse(prev.TimeISO8601, out var prevTime) &&
                                  DateTimeOffset.TryParse(curr.TimeISO8601, out var currTime))
-                        {
-                            // Если скорости нет, берем разницу времени между точками
                             durationSec = (currTime - prevTime).TotalSeconds;
-                        }
 
-                        // Добавляем в список
                         intervals.Add(new WorkoutInterval
                         {
                             WorkoutId = workout.Id,
@@ -146,7 +170,6 @@ namespace WinFormsAppTrainingViewer
                         });
                     }
 
-                    // Сохраняем все вычисленные интервалы
                     foreach (var interval in intervals)
                     {
                         _intervalService.Add(interval);
@@ -162,41 +185,24 @@ namespace WinFormsAppTrainingViewer
             }
         }
 
-        // Обработчик выбора тренировки в таблице
+        //  КЛИК ПО ТРЕНИРОВКЕ И ФИЛЬТРАЦИЯ PREDICATE<T> (ПР №3) 
         private void DgvWorkouts_SelectionChanged(object? sender, EventArgs e)
         {
             if (dgvWorkouts.CurrentRow?.DataBoundItem is not Workout selectedWorkout) return;
 
-            // Вывод в правую верхнюю панель (Общая информация)
+            // Вывод в правую верхнюю панель
             lblDetails.Text = $"Имя файла: {selectedWorkout.FileName}\n" +
                               $"Дистанция: {selectedWorkout.Distance:F2} км\n" +
                               $"Ср. скорость: {selectedWorkout.AverageSpeed:F2} м/с\n" +
                               $"Макс. скорость: {selectedWorkout.MaxSpeed:F2} м/с\n" +
                               $"Время: {selectedWorkout.Time:dd.MM.yyyy HH:mm:ss}";
 
-            // (ПР №3)
-            // Находим все интервалы, принадлежащие выбранной тренировке
+            // ИСПОЛЬЗУЕМ ФИЛЬТРАЦИЮ PREDICATE<T> (ПР №3)
             var filteredIntervals = _intervalService.Get(x => x.WorkoutId == selectedWorkout.Id);
 
             if (filteredIntervals.Any())
             {
-                // Формируем данные для таблицы
-                var displayData = filteredIntervals.Select(i => new
-                {
-                    Дата_и_время = i.DateTime,
-                    Дистанция_м = i.Distance.ToString("0"),
-                    Длительность_сек = i.Duration.ToString("0.0")
-                }).ToList();
-
-                dgvSpeedDetails.DataSource = displayData;
-
-                // Переименовываем заголовки
-                if (dgvSpeedDetails.Columns.Count >= 3)
-                {
-                    dgvSpeedDetails.Columns[0].HeaderText = "Дата и время";
-                    dgvSpeedDetails.Columns[1].HeaderText = "Дистанция (м)";
-                    dgvSpeedDetails.Columns[2].HeaderText = "Длительность (сек)";
-                }
+                dgvSpeedDetails.DataSource = filteredIntervals;
             }
             else
             {
