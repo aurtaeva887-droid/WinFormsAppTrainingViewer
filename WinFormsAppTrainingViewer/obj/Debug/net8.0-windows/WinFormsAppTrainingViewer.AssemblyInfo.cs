@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WinFormsAppTrainingViewer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+02f3cff55501d3afbb0d45cd55d129508177e07d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0e92ff463b40559a37679a2fcf4275db4efa0a8e")]
 [assembly: System.Reflection.AssemblyProductAttribute("WinFormsAppTrainingViewer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WinFormsAppTrainingViewer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

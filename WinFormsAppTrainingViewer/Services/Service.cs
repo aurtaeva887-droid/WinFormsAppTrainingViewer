@@ -14,23 +14,27 @@ namespace WinFormsAppTrainingViewer.Services
             _context = context;
         }
 
+        // 1. Получить всё
         public List<T> GetAll()
         {
             return _context.Set<T>().ToList();
         }
 
+        // 2. Получить по ID
         public T? GetById(int id)
         {
             return _context.Set<T>().Find(id);
         }
 
-        public void Add(T entity)
+        // 3. Добавить (возвращает объект с присвоенным Id)
+        public T Add(T entity)
         {
             _context.Set<T>().Add(entity);
             _context.SaveChanges();
+            return entity;
         }
 
-        // Метод фильтрации для ПР №3
+        // 4. Фильтрация (для Практической №3)
         public List<T> Get(Predicate<T> predicate)
         {
             return _context.Set<T>().ToList().FindAll(predicate);

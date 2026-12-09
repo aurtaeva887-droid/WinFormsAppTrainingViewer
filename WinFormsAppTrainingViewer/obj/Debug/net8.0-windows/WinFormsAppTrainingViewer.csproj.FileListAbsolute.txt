@@ -122,3 +122,4 @@ C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\D
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\WinFormsAppTrainingViewer.pdb
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\WinFormsAppTrainingViewer.genruntimeconfig.cache
 C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\obj\Debug\net8.0-windows\ref\WinFormsAppTrainingViewer.dll
+C:\Users\aurta\Desktop\WinFormsAppTrainingViewer\WinFormsAppTrainingViewer\bin\Debug\net8.0-windows\FitSDK.dll

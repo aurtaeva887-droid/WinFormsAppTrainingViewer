@@ -62,7 +62,7 @@
             this.btnLoadJson.Name = "btnLoadJson";
             this.btnLoadJson.Size = new System.Drawing.Size(200, 40);
             this.btnLoadJson.TabIndex = 0;
-            this.btnLoadJson.Text = "Загрузить JSON в базу";
+            this.btnLoadJson.Text = "Загрузить файл в базу";
             this.btnLoadJson.UseVisualStyleBackColor = true;
 
             // 
@@ -173,7 +173,8 @@
             // 
             // openFileDialog1
             // 
-            this.openFileDialog1.FileName = "openFileDialog1";
+            // ОБНОВЛЕННЫЙ ФИЛЬТР ДЛЯ ПР №5:
+            this.openFileDialog1.Filter = "Файлы тренировок (*.json;*.fit)|*.json;*.fit|JSON files (*.json)|*.json|FIT files (*.fit)|*.fit|Все файлы (*.*)|*.*";
 
             // 
             // MainForm

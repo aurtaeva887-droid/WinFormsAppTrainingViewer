@@ -2,6 +2,15 @@
   "version": 3,
   "targets": {
     "net8.0-windows7.0": {
+      "Garmin.FIT.Sdk/21.223.0": {
+        "type": "package",
+        "compile": {
+          "lib/netcoreapp2.0/FitSDK.dll": {}
+        },
+        "runtime": {
+          "lib/netcoreapp2.0/FitSDK.dll": {}
+        }
+      },
       "Humanizer.Core/2.14.1": {
         "type": "package",
         "compile": {
@@ -986,6 +995,22 @@
     }
   },
   "libraries": {
+    "Garmin.FIT.Sdk/21.223.0": {
+      "sha512": "GZj2l9bV8KvBNQrQujLJg0ECtKnd+0dFjNMK9j3ViVWMgF+t/8RxkO9+tz8AkPICjGlKEYiD7y9VxUxotW+mgQ==",
+      "type": "package",
+      "path": "garmin.fit.sdk/21.223.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE.txt",
+        "README.md",
+        "garmin.fit.sdk.21.223.0.nupkg.sha512",
+        "garmin.fit.sdk.nuspec",
+        "lib/net46/FitSDK.dll",
+        "lib/netcoreapp2.0/FitSDK.dll",
+        "lib/netstandard2.0/FitSDK.dll"
+      ]
+    },
     "Humanizer.Core/2.14.1": {
       "sha512": "lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw==",
       "type": "package",
@@ -2414,6 +2439,7 @@
   },
   "projectFileDependencyGroups": {
     "net8.0-windows7.0": [
+      "Garmin.FIT.Sdk >= 21.223.0",
       "Microsoft.EntityFrameworkCore >= 8.0.13",
       "Microsoft.EntityFrameworkCore.Design >= 8.0.13",
       "Microsoft.EntityFrameworkCore.Sqlite >= 8.0.13",
@@ -2471,6 +2497,10 @@
       "net8.0-windows7.0": {
         "targetAlias": "net8.0-windows",
         "dependencies": {
+          "Garmin.FIT.Sdk": {
+            "target": "Package",
+            "version": "[21.223.0, )"
+          },
           "Microsoft.EntityFrameworkCore": {
             "target": "Package",
             "version": "[8.0.13, )"
